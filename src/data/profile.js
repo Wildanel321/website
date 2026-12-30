@@ -4,7 +4,7 @@
  * Jangan menggunakan URL tontonan YouTube sebagai videoUrl; gunakan tautan langsung file .mp4/.webm.
  */
 export const siteConfig = {
-  siteUrl: 'https://koperasisaafariabadi.example', // TODO: Ganti dengan domain resmi koperasi.
+  siteUrl: 'https://ksp.saafariabadi.online',
   name: 'Koperasi Saafari Abadi',
   shortName: 'Saafari Abadi',
   tagline: 'Bersama Membangun Masa Depan Sejahtera',

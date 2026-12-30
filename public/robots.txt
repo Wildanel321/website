@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://koperasisaafariabadi.example/sitemap.xml
+Sitemap: https://ksp.saafariabadi.online/sitemap.xml
