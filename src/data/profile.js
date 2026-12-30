@@ -1,7 +1,8 @@
 /**
  * Konfigurasi terpusat Koperasi Saafari Abadi.
  * Perbarui seluruh nilai placeholder di file ini sebelum publikasi resmi.
- * Jangan menggunakan URL tontonan YouTube sebagai videoUrl; gunakan tautan langsung file .mp4/.webm.
+ * Jangan menggunakan URL tontonan YouTube sebagai videoUrl; gunakan tautan langsung file .mp4/.webm,
+ * atau isi youtubeUrl agar tautan YouTube otomatis diputar sebagai embed latar yang berulang (loop).
  */
 export const siteConfig = {
   siteUrl: 'https://ksp.saafariabadi.online',
@@ -20,6 +21,9 @@ export const siteConfig = {
     // Kosongkan string videoUrl bila video belum tersedia. Sistem akan menampilkan poster statis secara penuh.
     // Contoh: "https://cdn.domain-anda.id/video/saafari-hero.mp4"
     videoUrl: '',
+    // Video profil yang diputar berulang (loop) sebagai latar hero. Poster lokal dipakai
+    // sebagai fallback selama video dimuat atau pada koneksi save-data/sangat lambat.
+    youtubeUrl: 'https://youtu.be/R2Yb2lYnTRg',
     poster: '/images/hero-poster.jpg',
     posterAlt: 'Lobi arsitektural bernuansa zamrud gelap dan aksen kuningan Koperasi Saafari Abadi',
     title: 'Koperasi Saafari Abadi',

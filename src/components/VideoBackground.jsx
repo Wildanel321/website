@@ -1,26 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
-import { Pause, Play } from 'lucide-react';
-import { usePrefersReducedMotion } from '../hooks/useReducedMotion';
-import { isVideoUrlUsable } from '../utils/contact';
+import { useEffect, useState } from 'react';
+import { extractYouTubeVideoId, isVideoUrlUsable } from '../utils/contact';
 
 /**
  * Latar video full-width untuk hero section.
+ * - Mendukung embed YouTube (otomatis diputar berulang/loop) maupun file .mp4/.webm langsung.
  * - Menggunakan poster <img> dengan fetchpriority="high" (bukan lazy) sebagai visual utama & fallback.
- * - Tidak memuat video pada mode prefers-reduced-motion atau koneksi saveData/sangat lambat.
- * - Mendukung jeda/putar manual bagi pengguna (aksesibilitas WCAG untuk media bergerak > 5 detik).
+ * - Tidak memuat video pada koneksi saveData/sangat lambat; poster ditampilkan sebagai gantinya.
+ * - Sengaja tanpa tombol kontrol: video hanya diputar berulang sebagai latar dekoratif.
  */
-export default function VideoBackground({ videoUrl, poster, posterAlt }) {
-  const videoRef = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+export default function VideoBackground({ videoUrl, youtubeUrl, poster, posterAlt }) {
   const [allowVideo, setAllowVideo] = useState(false);
   const [isReady, setIsReady] = useState(false);
   const [hasError, setHasError] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
 
+  const youtubeId = extractYouTubeVideoId(youtubeUrl);
   const usableUrl = isVideoUrlUsable(videoUrl) ? videoUrl.trim() : '';
+  const hasSource = Boolean(youtubeId || usableUrl);
 
   useEffect(() => {
-    if (!usableUrl || prefersReducedMotion) {
+    if (!hasSource) {
       setAllowVideo(false);
       return;
     }
@@ -30,20 +28,14 @@ export default function VideoBackground({ videoUrl, poster, posterAlt }) {
     setAllowVideo(!isConstrained);
     setHasError(false);
     setIsReady(false);
-  }, [usableUrl, prefersReducedMotion]);
+  }, [hasSource]);
 
-  const togglePlayback = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (el.paused) {
-      el.play().then(() => setIsPaused(false)).catch(() => setHasError(true));
-    } else {
-      el.pause();
-      setIsPaused(true);
-    }
-  };
-
-  const showVideo = allowVideo && usableUrl && !hasError;
+  const showVideo = allowVideo && hasSource && !hasError;
+  // Parameter loop=1 hanya mengulang video tunggal bila ID yang sama dimasukkan ke playlist.
+  const youtubeSrc = youtubeId
+    ? `https://www.youtube.com/embed/${youtubeId}?autoplay=1&mute=1&loop=1&playlist=${youtubeId}` +
+      '&controls=0&modestbranding=1&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3'
+    : '';
 
   return (
     <div className="video-bg-wrapper">
@@ -57,9 +49,20 @@ export default function VideoBackground({ videoUrl, poster, posterAlt }) {
         decoding="sync"
       />
 
-      {showVideo && (
+      {showVideo && youtubeId && (
+        <iframe
+          className={`video-bg-iframe ${isReady ? 'is-visible' : ''}`}
+          src={youtubeSrc}
+          title="Video profil Koperasi Saafari Abadi"
+          tabIndex={-1}
+          allow="autoplay; encrypted-media; picture-in-picture"
+          referrerPolicy="strict-origin-when-cross-origin"
+          onLoad={() => setIsReady(true)}
+        />
+      )}
+
+      {showVideo && !youtubeId && (
         <video
-          ref={videoRef}
           className={`video-bg-media ${isReady ? 'is-visible' : ''}`}
           src={usableUrl}
           poster={poster}
@@ -80,18 +83,6 @@ export default function VideoBackground({ videoUrl, poster, posterAlt }) {
 
       <div className="video-bg-overlay-emerald" aria-hidden="true" />
       <div className="video-bg-overlay-gradient" aria-hidden="true" />
-
-      {showVideo && isReady && (
-        <button
-          type="button"
-          className="video-control-btn"
-          onClick={togglePlayback}
-          aria-label={isPaused ? 'Putar ulang video latar' : 'Jeda video latar'}
-        >
-          {isPaused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
-          <span>{isPaused ? 'Putar Video' : 'Jeda Video'}</span>
-        </button>
-      )}
     </div>
   );
 }

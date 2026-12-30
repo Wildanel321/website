@@ -663,6 +663,25 @@ main :focus-visible {
   opacity: 1;
 }
 
+/* Iframe YouTube diperbesar melebihi kotak hero (rasio 16:9) agar menutupi penuh
+   tanpa letterbox di layar potrait maupun landskap, lalu dibatasi overflow oleh wrapper. */
+.video-bg-iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  border: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.75s ease;
+}
+
+.video-bg-iframe.is-visible {
+  opacity: 1;
+}
+
 .video-bg-overlay-emerald {
   position: absolute;
   inset: 0;
@@ -677,24 +696,6 @@ main :focus-visible {
     linear-gradient(180deg, rgba(6, 31, 25, 0.72) 0%, rgba(9, 44, 36, 0.25) 42%, rgba(6, 31, 25, 0.9) 100%),
     linear-gradient(90deg, rgba(6, 31, 25, 0.85) 0%, rgba(6, 31, 25, 0.45) 55%, rgba(6, 31, 25, 0.2) 100%);
   z-index: 2;
-}
-
-.video-control-btn {
-  position: absolute;
-  right: clamp(1rem, 3vw, 2.5rem);
-  bottom: clamp(1rem, 3vw, 2rem);
-  z-index: 5;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  min-height: 44px;
-  padding: 0.5rem 0.9rem;
-  background: rgba(6, 31, 25, 0.76);
-  color: var(--color-champagne);
-  border: 1px solid var(--color-border-gold);
-  border-radius: var(--radius-sm);
-  font-size: 0.78rem;
-  font-weight: 500;
 }
 
 .hero-content {

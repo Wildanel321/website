@@ -13,6 +13,7 @@ export default function Hero({ hero }) {
     <section className="hero" aria-label="Pengantar Koperasi Saafari Abadi">
       <VideoBackground
         videoUrl={hero.videoUrl}
+        youtubeUrl={hero.youtubeUrl}
         poster={hero.poster}
         posterAlt={hero.posterAlt}
       />

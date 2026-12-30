@@ -32,6 +32,18 @@ export function isValidEmailFormat(value) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
 
+/**
+ * Mengambil ID video dari URL YouTube (youtu.be/, watch?v=, embed/, shorts/).
+ * Mengembalikan null bila bukan URL YouTube yang valid.
+ */
+export function extractYouTubeVideoId(url) {
+  if (!url || typeof url !== 'string') return null;
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/i,
+  );
+  return match ? match[1] : null;
+}
+
 export function isVideoUrlUsable(url) {
   if (!url || typeof url !== 'string') return false;
   const trimmed = url.trim();
