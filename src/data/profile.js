@@ -8,7 +8,7 @@ export const siteConfig = {
   siteUrl: 'https://ksp.saafariabadi.online',
   name: 'Koperasi Saafari Abadi',
   shortName: 'Saafari Abadi',
-  tagline: 'Bersama Membangun Masa Depan Sejahtera',
+  tagline: 'Koperasi Berjaya Anggota Sejahtera',
   category: 'Koperasi Simpan Pinjam',
   // Logo lokal diunduh dari tautan yang diberikan pengguna.
   // Ganti file public/images/logo-koperasi.png atau ubah nilai ini bila logo resmi resolusi tinggi tersedia.
@@ -34,22 +34,22 @@ export const siteConfig = {
 
   // Data kontak resmi. Isi nilai string kosong hanya dengan data resmi terverifikasi.
   contact: {
-    address: '', // TODO: Isi alamat lengkap kantor koperasi.
+    address:
+      'J55V+JP6, Jalan Genteng, Toyamas, Wringinrejo, Kec. Gambiran, Kabupaten Banyuwangi, Jawa Timur 68486',
     addressPlaceholder: '[Alamat resmi kantor koperasi belum dikonfigurasi]',
-    city: '',
-    whatsappNumber: '', // TODO: Format internasional tanpa +, contoh: "6281234567890"
+    city: 'Kabupaten Banyuwangi, Jawa Timur',
+    whatsappNumber: '087780975115', // TODO: Format internasional tanpa +, contoh: "6281234567890"
     whatsappDisplayPlaceholder: '[Nomor WhatsApp resmi belum dikonfigurasi]',
     whatsappDefaultMessage:
       'Halo Pengurus Koperasi Saafari Abadi, saya ingin memperoleh informasi mengenai layanan dan keanggotaan.',
-    email: '', // TODO: Contoh: "info@koperasisaafariabadi.id"
-    emailPlaceholder: '[Email resmi koperasi belum dikonfigurasi]',
+    email: 'info@saafariabadi.online', // TODO: Contoh: "info@koperasisaafariabadi.id"
+    emailPlaceholder: '',
     officeHours: [
       { day: 'Senin sampai Jumat', hours: '[Jadwal operasional resmi menyusul]' },
       { day: 'Sabtu, Minggu & Hari Libur', hours: '[Jadwal operasional resmi menyusul]' },
     ],
-    // TODO: Tempel URL embed Google Maps resmi (src dari iframe Google Maps).
-    mapsEmbedUrl: '',
-    mapsExternalUrl: '',
+    mapsEmbedUrl: 'https://maps.google.com/maps?q=KSP+Saafari+Abadi&hl=id&z=16&output=embed',
+    mapsExternalUrl: 'https://www.google.com/maps?hl=id&ftid=0x2dd15581a1cc8375:0xfd922e909ad6b080',
   },
 
   legal: {
@@ -119,7 +119,7 @@ export const siteConfig = {
       },
     ],
     vision:
-      '[Visi resmi Koperasi Saafari Abadi berdasarkan Anggaran Dasar dan hasil Rapat Anggota Tahunan akan ditampilkan di sini.]',
+      'Menjadi koperasi modern akuntabel dan terpercaya',
     missions: [
       'Menyelenggarakan layanan simpan pinjam yang tertib administrasi dan mudah dipahami anggota.',
       'Menerapkan prinsip keterbukaan informasi serta pelaporan keuangan yang dapat dipertanggungjawabkan dalam Rapat Anggota Tahunan.',
@@ -158,11 +158,11 @@ export const siteConfig = {
       'Kerja sama antar koperasi.',
     ],
     chairmanMessage: {
-      name: '[Nama Ketua Pengurus]',
+      name: 'Aries Irmawan',
       role: 'Ketua Pengurus Koperasi Saafari Abadi',
       photo: '', // TODO: Masukkan path foto resmi di /images/pengurus/...
       quote:
-        '[Sambutan resmi Ketua Pengurus Koperasi Saafari Abadi belum dimasukkan. Anda dapat memperbarui teks dan foto resmi melalui file src/data/profile.js.]',
+        'Bersama KSP Saafari Abadi Sejahtera bukan hanya mimpi ',
     },
     identityFacts: [
       { label: 'Nama Resmi', value: 'Koperasi Saafari Abadi' },
@@ -170,7 +170,7 @@ export const siteConfig = {
       { label: 'Nomor Badan Hukum', value: '[Menyusul sesuai akta resmi]' },
       { label: 'Nomor Induk Koperasi', value: '[Menyusul sesuai pendaftaran resmi]' },
       { label: 'Tanggal Pendirian', value: '[Menyusul sesuai akta resmi]' },
-      { label: 'Kedudukan', value: '[Kota dan provinsi kantor pusat menyusul]' },
+      { label: 'Kedudukan', value: 'Wringinrejo, Kec. Gambiran, Kabupaten Banyuwangi, Jawa Timur 68486' },
     ],
     advantages: [
       {
